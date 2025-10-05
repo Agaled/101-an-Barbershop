@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Galleri – 101an Barbershop</title>
+  <meta name="description" content="Galleri med klippningar och interiör från 101an Barbershop." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="gallery.css" />
+
+</head>
+<body>
+<!-- Header -->
+<header class="site-header">
+  <div class="container nav-bar">
+    <a href="index.html" class="brand">
+      <svg aria-hidden="true" viewBox="0 0 24 24" class="brand-icon"><path d="M6 3h12v2H6zM7 6h10l1 9a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5l1-9zM9 6l.5 6.5M15 6l-.5 6.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      <span>101an Barbershop</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Huvudmeny">
+      <a href="index.html">Hem</a>
+      <a href="om-oss.html">Om oss</a>
+      <a href="#" class="active">Galleri</a>
+      <a href="boka.html" class="btn btn-primary">Boka tid</a>
+    </nav>
+
+    <button class="nav-toggle" aria-label="Öppna meny" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Page header -->
+<section class="section">
+  <div class="container">
+    <h1 class="page-title">Galleri</h1>
+    <p class="page-lead">Ett urval av våra fades, skäggtrim och interiör. Klicka på en bild för att förstora.</p>
+  </div>
+</section>
+
+<!-- Gallery grid -->
+<section class="section pt-0">
+  <div class="container">
+    <div class="gallery-grid" id="gallery">
+      <!-- Interiör -->
+      <a class="tile" href="img/Main.jpg">
+        <img loading="lazy" src="img/Main.jpg" alt="Interiör av 101an Barbershop">
+      </a>
+
+      <!-- Styles (använd de du vill, fler kan läggas till) -->
+      <a class="tile" href="img/Style%20(1).jpg">
+        <img loading="lazy" src="img/Style%20(1).jpg" alt="Skin fade med designlinjer">
+      </a>
+      <a class="tile" href="img/Style%20(2).jpg">
+        <img loading="lazy" src="img/Style%20(2).jpg" alt="Tight taper nacken">
+      </a>
+      <a class="tile" href="img/Style%20(3).jpg">
+        <img loading="lazy" src="img/Style%20(3).jpg" alt="Skin fade">
+      </a>
+      <a class="tile" href="img/Style%20(4).jpg">
+        <img loading="lazy" src="img/Style%20(4).jpg" alt="Interiör – klippstol och spegel">
+      </a>
+      <a class="tile" href="img/Style%20(5).jpg">
+        <img loading="lazy" src="img/Style%20(5).jpg" alt="Fade med kurvad design">
+      </a>
+      <a class="tile" href="img/Style%20(6).jpg">
+        <img loading="lazy" src="img/Style%20(6).jpg" alt="Interiör – belysning i taket">
+      </a>
+      <a class="tile" href="img/Style%20(7).jpg">
+        <img loading="lazy" src="img/Style%20(7).jpg" alt="Skin fade – lockigt hår">
+      </a>
+      <a class="tile" href="img/Style%20(8).jpg">
+        <img loading="lazy" src="img/Style%20(8).jpg" alt="Fade – ren avslutning i nacken">
+      </a>
+      <a class="tile" href="img/Style%20(9).jpg">
+        <img loading="lazy" src="img/Style%20(9).jpg" alt="Skin fade – sidprofil">
+      </a>
+      <a class="tile" href="img/Style%20(10).jpg">
+        <img loading="lazy" src="img/Style%20(10).jpg" alt="Interiör – stol och speglar">
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <strong>101an Barbershop</strong><br>
+      <span>Erfarenhet & professionalitet – mitt i stan.</span>
+    </div>
+    <nav class="footer-nav" aria-label="Sidfötter">
+      <a href="index.html">Hem</a>
+      <a href="om-oss.html">Om oss</a>
+      <a href="#">Galleri</a>
+      <a href="boka.html">Boka tid</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-close" id="lbClose" aria-label="Stäng">&times;</button>
+  <button class="lb-prev" id="lbPrev" aria-label="Föregående">&#10094;</button>
+  <img class="lb-image" id="lbImage" alt="">
+  <button class="lb-next" id="lbNext" aria-label="Nästa">&#10095;</button>
+</div>
+
+<script>
+  // Mobilmeny
+  const toggle = document.querySelector('.nav-toggle');
+  const nav = document.querySelector('.nav-links');
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      nav.classList.toggle('open');
+      document.body.classList.toggle('no-scroll', !expanded);
+    });
+  }
+
+  // Lightbox
+  const galleryLinks = [...document.querySelectorAll('#gallery .tile')];
+  const lightbox = document.getElementById('lightbox');
+  const lbImage = document.getElementById('lbImage');
+  const lbClose = document.getElementById('lbClose');
+  const lbPrev = document.getElementById('lbPrev');
+  const lbNext = document.getElementById('lbNext');
+  let current = 0;
+
+  function openLightbox(index){
+    current = index;
+    lbImage.src = galleryLinks[current].getAttribute('href');
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('no-scroll');
+  }
+  function closeLightbox(){
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('no-scroll');
+    lbImage.src = '';
+  }
+  function prev(){ openLightbox((current - 1 + galleryLinks.length) % galleryLinks.length); }
+  function next(){ openLightbox((current + 1) % galleryLinks.length); }
+
+  galleryLinks.forEach((a, i) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      openLightbox(i);
+    });
+  });
+  lbClose.addEventListener('click', closeLightbox);
+  lbPrev.addEventListener('click', prev);
+  lbNext.addEventListener('click', next);
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  window.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') prev();
+    if (e.key === 'ArrowRight') next();
+  });
+</script>
+</body>
+</html>

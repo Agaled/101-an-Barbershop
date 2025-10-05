@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Boka tid – 101an Barbershop</title>
+  <meta name="description" content="Boka tid hos 101an Barbershop via Bokadirekt." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Minimal extra styling för inbäddningen */
+    .booking-wrap { padding: clamp(16px, 3vw, 32px) 0; }
+    .booking-header { text-align:center; margin-bottom: 16px; }
+    .booking-header h1 { margin: 0 0 8px; }
+    .booking-header p { color: var(--muted, #666); margin: 0; }
+    .booking-embed {
+      width: 100%;
+      min-height: 100vh;
+      border: 0;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.15);
+      background: #fff;
+    }
+    .booking-fallback {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.95rem;
+    }
+    .booking-fallback a { text-decoration: underline; }
+  </style>
+</head>
+<body>
+<!-- Header -->
+<header class="site-header">
+  <div class="container nav-bar">
+    <a href="index.html" class="brand">
+      <svg aria-hidden="true" viewBox="0 0 24 24" class="brand-icon"><path d="M6 3h12v2H6zM7 6h10l1 9a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5l1-9zM9 6l.5 6.5M15 6l-.5 6.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      <span>101an Barbershop</span>
+    </a>
+    <nav class="nav-links" aria-label="Huvudmeny">
+      <a href="index.html">Hem</a>
+      <a href="om-oss.html">Om oss</a>
+      <a href="galleri.html">Galleri</a>
+      <a href="boka.html" class="active btn btn-primary">Boka tid</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Öppna meny" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Inbäddad Bokadirekt -->
+<section class="section booking-wrap">
+  <div class="container">
+    <div class="booking-header">
+      <h1>Boka tid</h1>
+      <p>Välj tjänst och frisör – bokningen hanteras av Bokadirekt.</p>
+    </div>
+
+    <!-- Byt BOKADIREKT_URL till din riktiga länk -->
+    <iframe
+            class="booking-embed"
+            src="https://BOKADIREKT_URL"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Bokning via Bokadirekt">
+    </iframe>
+
+    <div class="booking-fallback">
+      Om inbäddningen inte visas, <a href="https://BOKADIREKT_URL" target="_blank" rel="noopener">öppna bokningen i nytt fönster</a>.
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <strong>101an Barbershop</strong><br>
+      <span>Erfarenhet & professionalitet – mitt i stan.</span>
+    </div>
+    <nav class="footer-nav" aria-label="Sidfötter">
+      <a href="index.html">Hem</a>
+      <a href="om-oss.html">Om oss</a>
+      <a href="galleri.html">Galleri</a>
+      <a href="boka.html">Boka tid</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // Mobilmeny
+  const toggle = document.querySelector('.nav-toggle');
+  const nav = document.querySelector('.nav-links');
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      nav.classList.toggle('open');
+      document.body.classList.toggle('no-scroll', !expanded);
+    });
+  }
+</script>
+</body>
+</html>

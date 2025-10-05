@@ -1,0 +1,83 @@
+/* Booking – använder dina mörka basfärger från styles.css */
+.page-title{
+  font-family:"Playfair Display", serif;
+  font-size: clamp(28px, 4.8vw, 44px);
+  margin:0 0 6px;
+}
+.page-lead{color:var(--muted); margin:0 0 20px}
+
+.booking-grid{
+  display:grid; gap:16px;
+  grid-template-columns: 1fr 1fr;
+}
+.booking-grid fieldset.card{min-height: 0}
+.booking-grid legend{
+  font-weight:800; color:var(--text); margin-bottom:10px;
+}
+
+/* Tjänster */
+.service-option{
+  display:flex; align-items:center; gap:.7rem;
+  padding:.7rem .9rem; border:1px solid var(--border);
+  border-radius:12px; margin-bottom:8px; cursor:pointer;
+  background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+}
+.service-option input{accent-color: var(--primary)}
+.service-option strong{display:block}
+.service-option small{color:var(--muted)}
+
+/* Frisörer */
+.barber-list{display:flex; gap:.6rem; flex-wrap:wrap}
+.barber{
+  display:flex; align-items:center; gap:.6rem;
+  padding:.6rem .8rem; border:1px solid var(--border);
+  border-radius:999px; cursor:pointer;
+  background:rgba(255,255,255,.03);
+}
+.barber input{accent-color: var(--primary)}
+
+/* Datum & slots */
+.date-time{display:grid; gap:12px; grid-template-columns: 240px 1fr}
+.date-time label span{display:block; margin-bottom:6px; color:var(--muted)}
+.date-time input[type="date"]{
+  width:100%; padding:.6rem .7rem; border-radius:10px;
+  border:1px solid var(--border); background:var(--surface); color:var(--text);
+}
+.slots{}
+.slots-header{display:flex; align-items:center; justify-content:space-between; margin-bottom:6px}
+.btn-sm{padding:.45rem .7rem; border-radius:10px; font-size:.9rem}
+.slot-list{display:flex; flex-wrap:wrap; gap:.5rem}
+.slot{
+  padding:.55rem .75rem; border-radius:10px; border:1px solid var(--border);
+  background:rgba(255,255,255,.04); color:var(--text); cursor:pointer;
+  transition:.15s;
+}
+.slot:hover{transform:translateY(-1px)}
+.slot.selected{outline:2px solid var(--primary)}
+.slot.disabled{
+  padding:.7rem .9rem; border-radius:10px; border:1px dashed var(--border);
+  background:transparent; color:var(--muted);
+}
+
+/* Kunduppgifter */
+.fields-2{
+  display:grid; gap:12px; grid-template-columns: repeat(2, 1fr);
+}
+.fields-2 label span{display:block; margin-bottom:6px; color:var(--muted)}
+.fields-2 input{
+  width:100%; padding:.6rem .7rem; border-radius:10px;
+  border:1px solid var(--border); background:var(--surface); color:var(--text);
+}
+
+/* Bekräftelse */
+.actions{margin-top:6px; display:flex; align-items:center; gap:12px}
+.form-error{color:#ffb4b4}
+.confirmation h2{margin:0 0 10px}
+.confirm-actions{display:flex; gap:.6rem; flex-wrap:wrap; margin-top:10px}
+
+/* Responsivt */
+@media (max-width: 1024px){
+  .booking-grid{grid-template-columns: 1fr}
+  .date-time{grid-template-columns: 1fr}
+  .fields-2{grid-template-columns: 1fr}
+}
